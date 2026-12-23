@@ -13,6 +13,9 @@ module M223RickAndMortyPortalhub
 
     config.time_zone = "Zurich"
 
+    # Shows "Als Morty testen" on the login page (public demo only, see render.yaml)
+    config.x.demo_login = ENV["DEMO_LOGIN"] == "true"
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

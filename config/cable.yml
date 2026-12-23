@@ -8,8 +8,10 @@ development:
 test:
   adapter: test
 
+# CABLE_ADAPTER=async is enough for a single process and saves the polling
+# (demo on Render Free, see render.yaml).
 production:
-  adapter: solid_cable
+  adapter: <%= ENV.fetch("CABLE_ADAPTER", "solid_cable") %>
   connects_to:
     database:
       writing: cable

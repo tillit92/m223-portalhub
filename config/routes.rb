@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   root "portals#index"
 
   resource :session, only: %i[ new create destroy ]
+  resource :demo_session, only: :create
   resources :portals, only: %i[ index show ] do
     resources :bookings, only: :create
   end

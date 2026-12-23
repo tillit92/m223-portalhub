@@ -1,0 +1,30 @@
+# Demo on Render Free: https://render.com/docs/blueprint-spec
+# The free plan has no persistent disk. The SQLite databases are gone after every
+# restart, and bin/docker-entrypoint creates them again with the demo data from
+# db/seeds.rb. Do not store real data here.
+services:
+  - type: web
+    name: portalhub-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /up
+    autoDeployTrigger: commit
+    envVars:
+      # Thruster listens here; it starts Puma on its own internal port
+      - key: HTTP_PORT
+        value: "10000"
+      - key: PORT
+        value: "10000"
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: FORCE_SSL
+        value: "true"
+      # Login buttons for Morty and Rick without a password
+      - key: DEMO_LOGIN
+        value: "true"
+      # One process with 512 MB: no Solid Queue worker, no Solid Cable polling
+      - key: ACTIVE_JOB_ADAPTER
+        value: async
+      - key: CABLE_ADAPTER
+        value: async
