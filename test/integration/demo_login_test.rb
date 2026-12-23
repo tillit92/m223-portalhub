@@ -14,7 +14,7 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
   test "signs Morty in with one click" do
     with_demo_login do
       get new_session_path
-      assert_select ".demo-login button", text: /Als Morty testen/
+      assert_select ".demo-login button", text: /Als Morty/
 
       post demo_session_path, params: { persona: "morty" }
       assert_redirected_to root_url

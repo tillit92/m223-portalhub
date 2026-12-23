@@ -13,13 +13,13 @@
       <h2 id="demo-login-title" class="demo-login__title">Nur kurz umschauen?</h2>
       <div class="demo-login__buttons">
         <%= button_to demo_session_path, params: { persona: "morty" }, class: "button" do %>
-          <%= image_tag "morty.png", alt: "", class: "avatar avatar--small" %> Als Morty testen
+          <%= image_tag "morty.png", alt: "", class: "avatar avatar--small" %> Als Morty
         <% end %>
         <%= button_to demo_session_path, params: { persona: "rick" }, class: "button button--ghost" do %>
           <%= image_tag "rick.png", alt: "", class: "avatar avatar--small" %> Als Rick (Admin)
         <% end %>
       </div>
-      <p class="demo-login__note">Die Demo setzt sich regelmässig zurück. Bitte keine echten Daten eingeben.</p>
+      <p class="demo-login__note">Keine echten Daten eingeben, die Demo setzt sich zurück.</p>
     </section>
   <% end %>
 

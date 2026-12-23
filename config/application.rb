@@ -13,7 +13,7 @@ module M223RickAndMortyPortalhub
 
     config.time_zone = "Zurich"
 
-    # Shows "Als Morty testen" on the login page (public demo only, see render.yaml)
+    # Shows the demo buttons on the login page (public demo only, see render.yaml)
     config.x.demo_login = ENV["DEMO_LOGIN"] == "true"
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do

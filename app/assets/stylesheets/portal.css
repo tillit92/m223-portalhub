@@ -45,7 +45,7 @@
 .auth__panel {
   display: flex;
   align-items: center;
-  padding: var(--space-12) clamp(1.5rem, 5vw, 4.5rem);
+  padding: var(--space-6) clamp(1.5rem, 5vw, 4.5rem);
 }
 
 .auth__content {
@@ -54,8 +54,22 @@
 }
 
 .auth__title {
-  margin-top: var(--space-12);
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-top: var(--space-6);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+}
+
+/* Tighter than the forms in the app, so the login fits on one screen */
+.auth__content .lead {
+  margin-top: var(--space-2);
+}
+
+.auth__content .form {
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.auth__content .field {
+  gap: var(--space-1);
 }
 
 @media (max-width: 48rem) {
@@ -65,26 +79,47 @@
 
   .auth {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 100svh;
   }
 
+  /* Takes the height the form leaves over; the portal scales with it */
   .auth__stage {
-    height: 15rem;
+    min-height: 5rem;
+    max-height: 20rem;
     padding: 0;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
 
   .auth__portal {
-    height: 14rem;
-    margin: 0;
+    position: absolute;
+    inset: 4% 0;
+    height: 92%;
+    margin: 0 auto;
   }
 
   .auth__panel {
-    padding: var(--space-8) var(--space-4) var(--space-12);
+    padding: var(--space-4) var(--space-4) var(--space-6);
+  }
+
+  .auth__content {
+    max-width: none;
   }
 
   .auth__title {
-    margin-top: var(--space-8);
+    margin-top: var(--space-3);
+  }
+}
+
+/* Small phones: the form matters more than the picture and the intro */
+@media (max-width: 48rem) and (max-height: 40rem) {
+  .auth__stage,
+  .auth__content .lead {
+    display: none;
+  }
+
+  .auth {
+    grid-template-rows: 1fr;
   }
 }
